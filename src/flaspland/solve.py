@@ -17,6 +17,7 @@ from pathlib import Path
 # custom modules
 from .modules.api import FlatlandPlan
 from .modules.convert import convert_malfunctions_to_clingo, convert_formers_to_clingo, convert_futures_to_clingo
+from .modules.rendering import install_speed_colors
 
 # clingo
 from clingo.application import clingo_main
@@ -186,6 +187,10 @@ def main(argv=None) -> int:
     if not no_render:
         env_renderer = RenderTool(env, gl="PILSVG")
         env_renderer.reset()
+
+        # Install speed-based train colors
+        install_speed_colors(env_renderer, env)
+
         images = []
 
     # temporary directory for the rendered frames

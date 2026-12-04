@@ -20,7 +20,7 @@ def save_png(env, file_name, file_location):
     env_renderer.reset()
 
     if env_renderer is not None:
-        env_renderer.render_env(show=True, show_observations=False, show_predictions=False)
+        env_renderer.render_env(show=True, show_inactive_agents=True, show_observations=False, show_predictions=False, show_rowcols=True)
         env_renderer.gl.save_image(f"{file_location}png/{file_name}.png")
         env_renderer.reset()
 
