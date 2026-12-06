@@ -1,6 +1,7 @@
 # functions for saving a Flatland environment as various file types
 
 from flatland.utils.rendertools import RenderTool, AgentRenderVariant
+from .rendering import set_cell_size
 import pickle
 
 def save_lp(env, file_name, file_location):
@@ -17,6 +18,7 @@ def save_png(env, file_name, file_location):
     """
     DO_RENDERING = True    
     env_renderer = RenderTool(env, gl="PILSVG")
+    set_cell_size(env_renderer)
     env_renderer.reset()
 
     if env_renderer is not None:

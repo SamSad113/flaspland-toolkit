@@ -17,7 +17,7 @@ from pathlib import Path
 # custom modules
 from .modules.api import FlatlandPlan
 from .modules.convert import convert_malfunctions_to_clingo, convert_formers_to_clingo, convert_futures_to_clingo
-from .modules.rendering import install_speed_colors
+from .modules.rendering import install_speed_colors, set_cell_size
 
 # clingo
 from clingo.application import clingo_main
@@ -186,6 +186,10 @@ def main(argv=None) -> int:
     env_renderer = None
     if not no_render:
         env_renderer = RenderTool(env, gl="PILSVG")
+
+        # change the cell size for the rendering
+        set_cell_size(env_renderer)
+
         env_renderer.reset()
 
         # Install speed-based train colors

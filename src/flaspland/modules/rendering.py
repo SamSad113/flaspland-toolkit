@@ -1,7 +1,8 @@
 """
 Custom rendering extensions for Flatland.
 
-Assigns train colors based on their speed.
+To change the colors of the trains based on their speed
+and to create higher definition pictures.
 The installed Flatland package remains unchanged.
 """
 
@@ -27,6 +28,8 @@ SPEED_COLOR_INDEX = {
     4: 13,
     5: 2,
 }
+
+PIXELS_PER_CELL = 40
 
 
 def install_speed_colors(env_renderer, env) -> None:
@@ -115,3 +118,19 @@ def install_speed_colors(env_renderer, env) -> None:
 
     # Install our replacement method.
     gl.set_agent_at = set_agent_at
+
+def set_cell_size(env_renderer):
+    """Set the pixel size of each cell in the renderer."""
+
+    gl = env_renderer.gl
+
+    gl.nPixCell = PIXELS_PER_CELL
+
+    gl.widthPx = gl.width * gl.nPixCell + gl.linewidth
+    gl.heightPx = gl.height * gl.nPixCell + gl.linewidth
+
+    gl.xPx = int((gl.screen_width - gl.widthPx) / 2.0)
+    gl.yPx = int((gl.screen_height - gl.heightPx) / 2.0)
+
+    # Recreate rendering layers with the new dimensions
+    gl.create_layers()
